@@ -14,16 +14,13 @@ jobs:
       - name: Check out the code
         uses: actions/checkout@v4
 
-      - name: Confirm the checkout worked
-        run: |
-          echo "Repository contents:"
-          ls -la
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
 
-      - name: Run a basic check
-        run: |
-          if [ -f README.md ]; then
-            echo "README.md found. Build passes."
-          else
-            echo "README.md missing!"
-            exit 1
-          fi
+      - name: Install dependencies
+        run: pip install pytest
+
+      - name: Run tests
+        run: pytest test_calculator.py -v
