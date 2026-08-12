@@ -1,0 +1,29 @@
+name: CI Pipeline
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@v4
+
+      - name: Confirm the checkout worked
+        run: |
+          echo "Repository contents:"
+          ls -la
+
+      - name: Run a basic check
+        run: |
+          if [ -f README.md ]; then
+            echo "README.md found. Build passes."
+          else
+            echo "README.md missing!"
+            exit 1
+          fi
